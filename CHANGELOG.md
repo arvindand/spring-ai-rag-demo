@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 3.0.2 - 2026-12-12
 
-- Update Open WebUI to 0.14.0 and bind both Compose services to loopback.
-- Update Spring Boot to 4.1.3, Spring AI to 2.0.3 and embedded Tomcat to 11.0.30.
+The demo now uses Spring Boot 4.1.3, Spring AI 2.0.3, Tomcat 11.0.30 and Open WebUI 0.14.0. PostgreSQL and Open WebUI bind to loopback by default.
+
+If you have data in an existing Open WebUI volume, back it up before upgrading. For a fresh demo, use a separate empty volume.
 
 ## 3.0.1 - 2026-10-31
 
