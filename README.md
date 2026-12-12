@@ -1,14 +1,14 @@
 # Spring AI RAG Demo
 
-RAG implementation using Spring AI 2.0.2, PGVector, and OpenAI. Includes conversation memory, tool calling, streaming, and an OpenAI-compatible API for Open WebUI integration.
+RAG implementation using Spring AI 2.0.3, PGVector, and OpenAI. Includes conversation memory, tool calling, streaming, and an OpenAI-compatible API for Open WebUI integration.
 
 ## Stack
 
-- Spring Boot 4.1.2 / Spring AI 2.0.2
+- Spring Boot 4.1.3 / Spring AI 2.0.3
 - Java 25 (virtual threads enabled)
 - OpenAI GPT-4o-mini
 - PostgreSQL 17 + PGVector 0.8.7
-- Open WebUI 0.11.4 (optional chat interface)
+- Open WebUI 0.14.0 (optional chat interface)
 
 ## Quick Start
 
@@ -155,7 +155,7 @@ For example, a follow-up request supplies the earlier exchange explicitly:
 
 ## Open WebUI Integration
 
-Compose pins Open WebUI to stable `v0.11.4`. If you previously used `main`, check
+Compose pins Open WebUI to stable `v0.14.0`. If you previously used `main`, check
 that this release can read the database in your existing `openwebui_data` volume
 before switching; `main` may contain newer migrations. For a fresh demo, use a
 separate empty Open WebUI volume and keep the existing volume intact.
