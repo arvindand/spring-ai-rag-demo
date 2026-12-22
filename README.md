@@ -36,7 +36,9 @@ curl -X POST http://localhost:8080/api/v2/documents/batch \
 
 The app does not ingest these files automatically. Upload them once for a fresh database;
 repeating the upload creates another copy. Each response includes a `documentId` you can
-use with the delete endpoint below. Uploading uses the configured embedding provider.
+use with the delete endpoint below. Pass that lowercase UUID exactly as returned.
+The endpoint rejects malformed IDs with HTTP 400 before contacting the vector store.
+Uploading uses the configured embedding provider.
 
 ## Testing the API
 

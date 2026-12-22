@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.3 - 2026-12-22
+
+Use the `documentId` returned by the upload endpoint when deleting a document. The API now rejects malformed IDs with HTTP 400 before it calls the vector store.
+
+Deletion and document summaries use typed equality filters. Filenames containing quotes are passed as values to Spring AI.
+
 ## 3.0.2 - 2026-12-12
 
 The demo now uses Spring Boot 4.1.3, Spring AI 2.0.3, Tomcat 11.0.30 and Open WebUI 0.14.0. PostgreSQL and Open WebUI bind to loopback by default.

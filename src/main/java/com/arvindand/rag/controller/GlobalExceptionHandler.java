@@ -1,5 +1,6 @@
 package com.arvindand.rag.controller;
 
+import com.arvindand.rag.service.InvalidDocumentIdException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -28,6 +29,13 @@ public class GlobalExceptionHandler {
         ProblemDetail.forStatusAndDetail(
             HttpStatus.CONTENT_TOO_LARGE, "The uploaded file exceeds the maximum allowed size.");
     problem.setTitle("Content Too Large");
+    return problem;
+  }
+
+  @ExceptionHandler(InvalidDocumentIdException.class)
+  public ProblemDetail handleInvalidDocumentId(InvalidDocumentIdException e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    problem.setTitle("Bad Request");
     return problem;
   }
 

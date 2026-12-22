@@ -6,6 +6,7 @@ import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Component;
 
 /**
@@ -119,7 +120,7 @@ public class DocumentTools {
             SearchRequest.builder()
                 .query("summary overview key points " + documentName)
                 .topK(10)
-                .filterExpression("source == '" + documentName + "'")
+                .filterExpression(new FilterExpressionBuilder().eq("source", documentName).build())
                 .build());
 
     if (results.isEmpty()) {

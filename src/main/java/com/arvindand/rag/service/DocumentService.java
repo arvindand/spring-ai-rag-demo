@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
@@ -13,6 +14,7 @@ import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfi
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -30,6 +32,9 @@ import org.springframework.web.multipart.MultipartFile;
 public class DocumentService {
 
   private static final Logger LOG = LoggerFactory.getLogger(DocumentService.class);
+
+  private static final Pattern DOCUMENT_ID =
+      Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
 
   static final String META_DOCUMENT_ID = "document_id";
   static final String META_FILENAME = "filename";
@@ -69,9 +74,13 @@ public class DocumentService {
    * Deletes every chunk belonging to a document.
    *
    * @param documentId the document id assigned at ingestion time
+   * @throws InvalidDocumentIdException if the id is not a canonical UUID
    */
   public void deleteDocument(String documentId) {
-    vectorStore.delete("%s == '%s'".formatted(META_DOCUMENT_ID, documentId));
+    if (documentId == null || !DOCUMENT_ID.matcher(documentId).matches()) {
+      throw new InvalidDocumentIdException();
+    }
+    vectorStore.delete(new FilterExpressionBuilder().eq(META_DOCUMENT_ID, documentId).build());
     LOG.info("Deleted document '{}'", documentId);
   }
 
